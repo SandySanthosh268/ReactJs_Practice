@@ -1,0 +1,37 @@
+
+import './App.css';
+import {BrowserRouter,Routes,Route, Link} from  'react-router-dom' 
+import Home from "./components/Home";
+import About from "./components/About";
+import CommonFile from "./components/CommonFile";
+import Login from './components/Auth/Login';
+import Register from './components/Auth/Register';
+import Shop from './components/Shop';
+import Product from './components/Product';
+import ShopOwner from './components/ShopOwner';
+import NavBar from './components/NavBar';
+import '../node_modules/bootstrap/dist/css/bootstrap.min.css';
+function App() {
+  let user="sandy";
+  return ( 
+    <>
+    <BrowserRouter>
+    <NavBar/>
+    <Routes>
+      <Route path="/" element={ <Home/>} />
+      <Route path="/about" element={ <About/>} />
+      <Route path="/todo-list" element={ <CommonFile/>}/>
+      <Route path='/login/:UserName' element={<Login/>}/>
+      <Route path='/register' element={<Register/>}/>
+      <Route path='/shop' element={<Shop/>}>
+         <Route index element={<ShopOwner/>}/>
+          <Route path='product' element={<Product/>}/>
+      </Route>
+    </Routes>
+    </BrowserRouter>
+    </>
+  
+)
+}
+
+export default App

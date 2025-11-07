@@ -1,0 +1,21 @@
+
+main{
+    border: 2px solid rgb(165, 47, 47);
+    height: 200px;
+    width: 300px;
+    padding-top: 20px;
+    padding: 10px;
+    justify-items: center;
+    background-color: aquamarine;
+  
+}
+
+main ul{
+    list-style: none;
+}
+main .item{
+    padding: 5px;
+}
+.container{
+    justify-items: center;
+}

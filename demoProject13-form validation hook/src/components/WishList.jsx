@@ -1,0 +1,57 @@
+import { useDispatch, useSelector } from 'react-redux';
+import Button from 'react-bootstrap/Button';
+import Card from 'react-bootstrap/Card';
+import { removeItem } from '../store/cartSlice';
+
+const WishList = () => {
+  let cardProducts = useSelector(state => {
+    return state.card;
+  });
+  console.log(cardProducts);
+  let dispatch=useDispatch()
+  let handleDelete=(reduxItemId)=>{
+         dispatch(removeItem(reduxItemId))
+  }
+
+  return (
+    <div>
+      {cardProducts.length !== 0 ?(
+        <section className="products">
+          {cardProducts.map(product => {
+            return (
+              <Card key={product.id} style={{ width: '18rem' }} className="product">
+                <center>
+                  <Card.Img
+                    variant="top"
+                    src={product.image}
+                    style={{ width: '9rem', height: '12rem' }}
+                  />
+                </center>
+                <Card.Body>
+                  <Card.Title>{product.title}</Card.Title>
+                  <center>
+                    <Card.Text>{product.price}</Card.Text>
+                  </center>
+                </Card.Body>
+                <Card.Footer
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-evenly',
+                    alignItems: 'center',
+                  }}
+                >
+                  <Button variant="danger" onClick={() => handleDelete(product.id)}>
+                    Delete
+                  </Button>
+                </Card.Footer>
+              </Card>
+            );
+          })}
+        </section>
+      ): <h1>please purchase something...</h1>
+    }
+    </div>
+  );
+};
+
+export default WishList;

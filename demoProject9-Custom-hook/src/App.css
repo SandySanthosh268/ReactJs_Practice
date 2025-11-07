@@ -1,0 +1,20 @@
+ol{
+    list-style: none;
+    /* align-items: first baseline; */
+    /* position: absolute; */
+    align-items: flex-start;
+}
+
+.products{
+    width: 95vw;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+
+    
+}
+.product{
+    flex-grow: 1;
+}

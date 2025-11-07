@@ -1,0 +1,6 @@
+ol{
+    list-style: none;
+    /* align-items: first baseline; */
+    /* position: absolute; */
+    align-items: flex-start;
+}
